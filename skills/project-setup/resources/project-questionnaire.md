@@ -24,20 +24,23 @@ Use these questions to gather the minimum useful context for a web development p
 2. Which package manager should be used: pnpm, npm, yarn, bun, or another option?
 3. Should TypeScript strict mode be required?
 4. Should Tailwind CSS, Radix UI, shadcn/ui, TanStack libraries, and Vitest be used?
-5. Are there required external APIs, databases, auth providers, payment providers, analytics tools, or MCP servers?
+5. Are infrastructure resources required? If so, should Terraform be used for all infrastructure as code?
+6. Are there required external APIs, databases, auth providers, payment providers, analytics tools, or MCP servers?
 
 ## 4. Constraints and Safety
 
 1. Are there security, privacy, compliance, or data retention constraints?
 2. Are there deployment targets or CI/CD requirements?
 3. Are destructive commands, migrations, or production access allowed only after approval?
-4. Are there dependencies or licenses that must be avoided?
-5. Are there performance targets such as bundle size, Core Web Vitals, or API latency?
+4. What security checks are required for infrastructure or deployment changes?
+5. Are there dependencies or licenses that must be avoided?
+6. Are there performance targets such as bundle size, Core Web Vitals, or API latency?
 
 ## 5. Development Workflow
 
 1. What commands install dependencies, start development, build, test, lint, type-check, and format?
 2. Should tests always be written before implementation?
-3. What branch, commit, and PR conventions should Codex follow?
-4. What qualifies as Definition of Done?
-5. Where should project decisions and specs be documented?
+3. Should code review be run after program code changes, and what review checklist should be used?
+4. What branch, commit, and PR conventions should Codex follow?
+5. What qualifies as Definition of Done?
+6. Where should project decisions and specs be documented?

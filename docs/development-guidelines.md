@@ -20,6 +20,7 @@ Prefer grouping files by feature when files change together. Separate View, logi
 
 - TypeScript with strict type checking.
 - React or Next.js for web applications.
+- Terraform for infrastructure as code when infrastructure resources are required.
 - Tailwind CSS for styling.
 - Radix UI and shadcn/ui where appropriate.
 - TanStack Query, Router, Table, or related libraries when they fit the problem.
@@ -35,8 +36,10 @@ Ask before adding major dependencies, changing frameworks, replacing architectur
 3. Write tests first for acceptance criteria, boundary values, and error paths.
 4. Implement the minimum code that makes the tests pass.
 5. Verify with relevant build, start, Vitest, lint, type-check, and framework checks. Investigate every failure.
-6. Fix what verification surfaced. If the fix changes scope, return to step 1.
-7. Commit only when requested. Split commits by feature, fix, or refactor.
+6. Run a code review after writing or changing program code. Fix review findings that should be addressed before handoff.
+7. For infrastructure changes that affect deployment or cloud resources, run security checks before handoff.
+8. Fix what verification, code review, or security checks surfaced. If the fix changes scope, return to step 1.
+9. Commit only when requested. Split commits by feature, fix, or refactor.
 
 For small mechanical changes or documentation-only edits, apply the smallest sensible subset of this flow while still verifying the result.
 
@@ -55,6 +58,7 @@ For small mechanical changes or documentation-only edits, apply the smallest sen
 - Cover acceptance criteria, boundary values, error paths, and important regressions.
 - Test pure logic with unit tests and user behavior with component/integration tests.
 - Do not weaken, skip, or delete tests to make verification pass unless explicitly approved.
+- For Terraform changes, run relevant formatting, validation, planning, linting, and security checks such as `terraform fmt`, `terraform validate`, `terraform plan`, `tflint`, or `tfsec` when available.
 
 Update these commands after the project is initialized:
 
@@ -70,12 +74,16 @@ Update these commands after the project is initialized:
 
 Ask for explicit confirmation before deployment, production configuration, destructive commands, non-local migrations, security-sensitive changes, auth changes, payment changes, major dependencies, framework changes, or irreversible Git operations.
 
+Use Terraform for infrastructure changes unless the user explicitly chooses another tool. Do not apply infrastructure changes, deploy resources, or run commands against production-like environments without approval.
+
 Never print secrets. Never commit `.env` files or credentials.
 
 ## Definition of Done
 
 - Accepted spec is implemented with minimal, maintainable code.
 - Relevant tests and verification commands pass, or unrelated failures are reported.
+- Program code has been reviewed and actionable review findings have been addressed.
+- Infrastructure changes that affect deployment or cloud resources have passed relevant security checks, or unavailable checks are reported.
 - Accessibility, error states, and edge cases are considered for user-facing work.
 - No unrelated changes are included.
 - Required approvals are obtained.

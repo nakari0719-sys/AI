@@ -18,6 +18,7 @@ Use this document for engineering rules that are too detailed for `AGENTS.md`.
 - Runtime: {{RUNTIME}}
 - Package manager: {{PACKAGE_MANAGER}}
 - TypeScript strict mode.
+- Terraform for infrastructure as code when infrastructure resources are required.
 - Tailwind CSS.
 - Radix UI and shadcn/ui where appropriate.
 - TanStack libraries where appropriate.
@@ -30,8 +31,10 @@ Use this document for engineering rules that are too detailed for `AGENTS.md`.
 3. Write tests first for acceptance criteria, boundary values, and error paths.
 4. Implement the minimum code that makes the tests pass.
 5. Verify with relevant build, start, Vitest, lint, type-check, and framework checks. Investigate every failure.
-6. Fix verification failures. If the fix changes scope, loop back to spec confirmation.
-7. Commit only when requested. Split commits by feature, fix, or refactor.
+6. Run a code review after writing or changing program code. Fix review findings that should be addressed before handoff.
+7. For infrastructure changes that affect deployment or cloud resources, run security checks before handoff.
+8. Fix verification, code review, or security check failures. If the fix changes scope, loop back to spec confirmation.
+9. Commit only when requested. Split commits by feature, fix, or refactor.
 
 ## Coding Standards
 
@@ -54,15 +57,21 @@ Use this document for engineering rules that are too detailed for `AGENTS.md`.
 - Type check: {{TYPECHECK_COMMAND}}
 - Format check: {{FORMAT_COMMAND}}
 
+For Terraform changes, run relevant formatting, validation, planning, linting, and security checks such as `terraform fmt`, `terraform validate`, `terraform plan`, `tflint`, or `tfsec` when available.
+
 ## Approval Gates
 
 Ask before deployment, production configuration, destructive commands, database migrations against non-local data, security-sensitive changes, auth changes, payment changes, or major dependency/framework changes.
+
+Use Terraform for infrastructure changes unless the user explicitly chooses another tool. Do not apply infrastructure changes, deploy resources, or run commands against production-like environments without approval.
 
 ## Definition of Done
 
 - Accepted spec is implemented.
 - Relevant tests pass.
 - Relevant verification commands pass or failures are explained.
+- Program code has been reviewed and actionable review findings have been addressed.
+- Infrastructure changes that affect deployment or cloud resources have passed relevant security checks, or unavailable checks are reported.
 - Edge cases and accessibility are considered.
 - No unrelated changes are included.
 - Required approvals are obtained.
