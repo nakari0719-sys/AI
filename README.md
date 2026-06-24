@@ -76,6 +76,14 @@ Codex が最初に読む、プロジェクトの短い説明です。
 
 たとえば、1 ファイルが 100 行を超えて責務が混ざってきた場合や、View、ロジック、型、API 呼び出しが同じ場所に集まりすぎた場合に使います。
 
+### skills/beginner-study
+
+Codex が実装した内容を、プログラミング初学者向けに解説するためのスキルです。
+
+このスキルを使うと、`docs/beginner-study/` に HTML 形式の説明資料を作成します。資料には、Codex が何を実装したのか、実装のポイント、関連する考え方、知っておくとよい用語、短いソースコード例などを含めます。
+
+必要に応じて、絵文字、図解、開閉できる説明、jQuery や小さな JavaScript を使ったアニメーションなども入れて、初学者が読みやすい教材にします。
+
 ## 使い方
 
 このリポジトリは、基本的には「Codex 向け設定を作るための素材置き場」として扱います。
@@ -96,7 +104,9 @@ Codex が最初に読む、プロジェクトの短い説明です。
 6. Codex は、指定された作業先ディレクトリにプロジェクト用の設定を作成します。
 	- `AGENTS.md`
 	- `docs/development-guidelines.md`
-	- 必要に応じて `skills/`
+	- `skills/project-setup/`
+	- `skills/refactoring/`
+	- `skills/beginner-study/`
 	- 必要に応じてその他の初期ファイル
 7. 作成された内容を確認し、必要に応じて未決定の TODO を埋めます。
 8. 作業先ディレクトリで `git init` を実行します。
@@ -124,6 +134,7 @@ git commit -m "Initialize project setup"
 	- `AGENTS.md`
 	- `docs/development-guidelines.md`
 	- `skills/`
+	- `docs/beginner-study/`
 	- その他の Codex 向け設定やプロジェクト固有のドキュメント
 6. 質問に答えて、既存プロジェクトの背景、ゴール、要求、制約、技術選定、検証コマンドを整理します。
 7. Codex は、次のどちらかの方針で作業します。
@@ -175,5 +186,6 @@ skills/project-setup を使って、既存プロジェクト /path/to/existing-p
 - 開発ルールやコマンド: `docs/development-guidelines.md`
 - 自分個人の好み: `templates/config.toml`
 - 繰り返し使う作業手順: `skills/`
+- 初学者向けの実装解説: `docs/beginner-study/`
 
 Codex 向けの設定は、一度作って終わりではありません。プロジェクトと一緒に育てていくものです。

@@ -25,3 +25,4 @@ Keep this file short. It should contain stable project context that helps Codex 
 - `docs/development-guidelines.md`: development workflow, coding standards, testing, verification, safety gates, and PR expectations.
 - `skills/project-setup/SKILL.md`: use when a project is empty or underspecified.
 - `skills/refactoring/SKILL.md`: use for behavior-preserving refactoring.
+- `skills/beginner-study/SKILL.md`: use to create beginner-friendly HTML study material for implemented work.

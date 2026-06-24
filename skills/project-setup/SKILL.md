@@ -75,15 +75,19 @@ Ask the user for the following information. Do not invent answers for unknown bu
 8. Wait for explicit user approval before creating, replacing, or materially rewriting `AGENTS.md`.
 9. Create or update `AGENTS.md` using `resources/agents-template.md` as a starting point.
 10. Create or update `docs/development-guidelines.md` using `resources/development-guidelines-template.md` as a starting point.
-11. Include TODO markers only where the user explicitly has not decided.
-12. Verify the generated files are internally consistent and do not include invented requirements.
-13. For a new project, run `git init` and create an initial setup commit only if the user requested or approved it.
-14. Report the created guidance, changed files, verification result, and remaining decisions.
+11. Copy reusable skills from this template into the target project's `skills/` directory unless the user opts out.
+12. For new projects, include `skills/project-setup/`, `skills/refactoring/`, and `skills/beginner-study/`.
+13. For existing projects, add missing reusable skills and preserve any existing project-specific skills.
+14. Include TODO markers only where the user explicitly has not decided.
+15. Verify the generated files are internally consistent and do not include invented requirements.
+16. For a new project, run `git init` and create an initial setup commit only if the user requested or approved it.
+17. Report the created guidance, changed files, verification result, and remaining decisions.
 
 ## Output
 
 - A short project-specific `AGENTS.md` at the repository root.
 - A detailed `docs/development-guidelines.md` for coding rules, workflow, verification, and safety gates.
+- Reusable skills copied into `skills/`, including `project-setup`, `refactoring`, and `beginner-study` for new projects.
 - Optional `docs/project-brief.md` if the user wants a longer product-focused document.
 - A short summary of unresolved questions and recommended next steps.
 - For new projects, an optional initialized Git repository with an initial setup commit when approved.
