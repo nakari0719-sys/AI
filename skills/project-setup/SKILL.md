@@ -76,8 +76,10 @@ Ask the user for the following information. Do not invent answers for unknown bu
 9. Create or update `AGENTS.md` using `resources/agents-template.md` as a starting point.
 10. Create or update `docs/development-guidelines.md` using `resources/development-guidelines-template.md` as a starting point.
 11. Copy reusable skills from this template into the target project's `skills/` directory unless the user opts out.
-12. For new projects, include `skills/project-setup/`, `skills/refactoring/`, and `skills/beginner-study/`.
+12. For new projects, include `skills/project-setup/`, `skills/refactoring/`, `skills/beginner-study/`, and `skills/copilot-setup/`.
 13. For existing projects, add missing reusable skills and preserve any existing project-specific skills.
+14. Create `.github/copilot-instructions.md` in the target project using `templates/copilot-instructions-template.md` as a starting point. Fill in project details from the questionnaire answers.
+15. Ask whether the user wants path-specific instruction files (e.g., Terraform, tests). If yes, copy and customize the relevant templates from `templates/instructions/` into `.github/instructions/`.
 14. Include TODO markers only where the user explicitly has not decided.
 15. Verify the generated files are internally consistent and do not include invented requirements.
 16. For a new project, run `git init` and create an initial setup commit only if the user requested or approved it.
