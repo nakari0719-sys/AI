@@ -1,191 +1,121 @@
-# Codex Project Template
+# AI Study Assistant
 
-Web 開発プロジェクトで OpenAI Codex を使いやすくするための設定テンプレートです。
+AI Study Assistant is a beginner-friendly programming study app. Users can register or log in with Firebase Authentication, ask one programming question, receive an AI answer from OpenAI through a secure Next.js Route Handler, and save the question-answer pair to Firestore for review.
 
-このテンプレートは、Codex に「このプロジェクトは何を作るのか」「どんな進め方をするのか」「迷ったときに何を確認するのか」を伝えるために使います。
+## MVP Features
 
-## 何のためのテンプレートか
+- Email and password registration
+- Login and logout
+- Auth state management
+- Authenticated AI question endpoint
+- One question plus one answer saved as one conversation
+- Firestore history list
+- Conversation detail page
+- Conversation deletion
 
-Codex は強力ですが、プロジェクトの背景やルールを知らないまま作業すると、意図と違う実装をしてしまうことがあります。
+## Tech Stack
 
-そのため、このテンプレートでは情報を次の 4 つに分けて管理します。
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Admin SDK
+- OpenAI API
 
-- `AGENTS.md`: プロジェクトの背景、目的、ユーザー、成功条件を書く場所
-- `docs/development-guidelines.md`: 開発フロー、コーディング規約、テスト、検証コマンドを書く場所
-- `templates/config.toml`: 自分個人の Codex 向け指示を書くためのテンプレート
-- `skills/`: 繰り返し使う作業手順をまとめる場所
+## Environment Variables
 
-## 各ファイルの役割
+Create `.env.local` and fill in these values:
 
-### AGENTS.md
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
 
-Codex が最初に読む、プロジェクトの短い説明です。
+OPENAI_API_KEY=
+FIREBASE_PROJECT_ID=
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_PRIVATE_KEY=
+```
 
-ここには、細かいコーディング規約ではなく、次のような「長く変わりにくい情報」を書きます。
+Do not prefix `OPENAI_API_KEY`, `FIREBASE_CLIENT_EMAIL`, or `FIREBASE_PRIVATE_KEY` with `NEXT_PUBLIC_`.
 
-- プロジェクト名
-- なぜこのプロジェクトを作るのか
-- 誰のためのプロダクトなのか
-- どんな業務上のゴールがあるのか
-- 何を成功とみなすのか
-- 何をやらないのか
+For `FIREBASE_PRIVATE_KEY`, keep escaped newlines in the environment value. The server code converts `\\n` into real newlines before initializing Firebase Admin SDK.
 
-`AGENTS.md` は短く保つことが大事です。詳しい開発ルールは `docs/development-guidelines.md` に書きます。
+## Data Model
 
-### docs/development-guidelines.md
+Firestore path:
 
-開発中に Codex が守るべき詳しいルールを書く場所です。
+```txt
+users/{userId}/conversations/{conversationId}
+```
 
-たとえば、次のような内容を管理します。
+Conversation:
 
-- 開発フロー
-- テストを先に書く方針
-- 使用する技術スタック
-- ディレクトリ構成
-- コーディング規約
-- lint、test、build などの検証コマンド
-- デプロイやセキュリティ変更前に確認するルール
+```ts
+{
+  id: string;
+  userId: string;
+  title: string;
+  question: string;
+  answer: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
 
-### templates/config.toml
+The MVP does not use a `messages` array. Future multi-turn chat can move messages into:
 
-`~/.codex/config.toml` に入れる `developer_instructions` のテンプレートです。
+```txt
+users/{userId}/conversations/{conversationId}/messages/{messageId}
+```
 
-これはプロジェクト固有ではなく、自分個人の好みや作業スタイルを書くために使います。
+## Secure AI Flow
 
-例:
+```txt
+Browser
+  -> Firebase Client SDK login
+  -> currentUser.getIdToken()
+  -> POST /api/chat with Authorization: Bearer <token>
+Next.js Route Handler
+  -> Firebase Admin SDK verifyIdToken()
+  -> OpenAI API
+  -> JSON response
+Browser
+  -> Save question and answer to Firestore
+```
 
-- 回答は日本語にする
-- 不明点は推測せず質問する
-- TypeScript では `any` を避ける
-- デプロイやセキュリティ変更は必ず確認する
+## Firebase Console Setup
 
-### skills/project-setup
+1. Create a Firebase project.
+2. Enable Authentication.
+3. Enable the Email/Password sign-in provider.
+4. Create a Cloud Firestore database.
+5. Add a Web App and copy the client config values into `NEXT_PUBLIC_FIREBASE_*`.
+6. Create a service account key for Firebase Admin SDK.
+7. Copy `project_id`, `client_email`, and `private_key` into the server-side environment variables.
+8. Publish the rules in `firestore.rules`.
 
-空のプロジェクトを始めるときに使うスキルです。
+## OpenAI Setup
 
-このスキルは、Codex がプロジェクト情報を質問し、その回答をもとに次のファイルを作成または更新する想定です。
+1. Create an OpenAI API key.
+2. Set it as `OPENAI_API_KEY` in `.env.local`.
+3. Keep the key server-only.
 
-- `AGENTS.md`
-- `docs/development-guidelines.md`
-
-プロジェクトの背景、要求、制約、技術選定、検証コマンドなどを最初に整理するために使います。
-
-### skills/refactoring
-
-コードが大きくなったときに使うリファクタリング用スキルです。
-
-たとえば、1 ファイルが 100 行を超えて責務が混ざってきた場合や、View、ロジック、型、API 呼び出しが同じ場所に集まりすぎた場合に使います。
-
-### skills/beginner-study
-
-Codex が実装した内容を、プログラミング初学者向けに解説するためのスキルです。
-
-このスキルを使うと、`docs/beginner-study/` に HTML 形式の説明資料を作成します。資料には、Codex が何を実装したのか、実装のポイント、関連する考え方、知っておくとよい用語、短いソースコード例などを含めます。
-
-必要に応じて、絵文字、図解、開閉できる説明、jQuery や小さな JavaScript を使ったアニメーションなども入れて、初学者が読みやすい教材にします。
-
-## 使い方
-
-このリポジトリは、基本的には「Codex 向け設定を作るための素材置き場」として扱います。
-
-新しいプロジェクトを作る場合も、既存プロジェクトに反映する場合も、このテンプレートリポジトリ自体を直接書き換えるのではなく、作業先のプロジェクトに必要なファイルを作成または更新します。
-
-## 新しいプロジェクトを作る場合
-
-何もないところから新しいプロジェクトを始める場合は、次の流れを推奨します。
-
-1. このテンプレートリポジトリを clone します。
-2. clone したテンプレートリポジトリに移動します。
-3. `skills/project-setup` を使って、プロジェクトセットアップを開始します。
-4. 質問に答えて、プロジェクトの背景、ゴール、要求、制約、技術選定、検証コマンドを整理します。
-5. Codex に、新しいプロジェクトを作成する場所を指定します。
-	- 例: テンプレートリポジトリの隣に `../my-new-project` を作る
-	- 例: 任意の絶対パスに作る
-6. Codex は、指定された作業先ディレクトリにプロジェクト用の設定を作成します。
-	- `AGENTS.md`
-	- `docs/development-guidelines.md`
-	- `skills/project-setup/`
-	- `skills/refactoring/`
-	- `skills/beginner-study/`
-	- 必要に応じてその他の初期ファイル
-7. 作成された内容を確認し、必要に応じて未決定の TODO を埋めます。
-8. 作業先ディレクトリで `git init` を実行します。
-9. 初期設定を commit します。
-
-初期 commit の例:
+## Commands
 
 ```sh
-git init
-git add .
-git commit -m "Initialize project setup"
+npm install
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-この流れでは、clone してきたテンプレートリポジトリは原則として更新しません。テンプレートは参照元として残し、新しく作るプロジェクトの内容は別ディレクトリに生成します。
+The development server starts at:
 
-## 既存プロジェクトに反映する場合
-
-すでに存在するプロジェクトに Codex 向け設定を追加または更新する場合は、既存のルールを壊さないことを優先します。
-
-1. このテンプレートリポジトリを clone します。
-2. clone したテンプレートリポジトリに移動します。
-3. `skills/project-setup` を使って、プロジェクトセットアップを開始します。
-4. 反映先として、既存プロジェクトのパスを指定します。
-5. Codex に、既存プロジェクト内のファイルを確認してもらいます。
-	- `AGENTS.md`
-	- `docs/development-guidelines.md`
-	- `skills/`
-	- `docs/beginner-study/`
-	- その他の Codex 向け設定やプロジェクト固有のドキュメント
-6. 質問に答えて、既存プロジェクトの背景、ゴール、要求、制約、技術選定、検証コマンドを整理します。
-7. Codex は、次のどちらかの方針で作業します。
-	- Codex 関連の設定がまだない場合: このテンプレートと回答内容をもとに、新しく `AGENTS.md` や `docs/development-guidelines.md` を作成する
-	- 既存の設定がある場合: 既存の内容、テンプレート、回答内容を照らし合わせ、必要な情報を追記・整理する
-8. 既存プロジェクト固有のルールや制約は削除せず、テンプレートよりも優先して残します。
-9. 差分を確認し、意図しない上書きがないことを確認します。
-10. 問題なければ既存プロジェクト側で commit します。
-
-既存プロジェクトに反映するときは、テンプレートをそのまま丸ごと上書きするのではなく、既存の文脈に合わせて取り込むのが基本です。特に、運用ルール、検証コマンド、デプロイ制約、セキュリティ要件、チーム固有の約束ごとは、既存の情報を優先してください。
-
-## セットアップ時に Codex に伝えること
-
-新規プロジェクトでも既存プロジェクトでも、最初に次のことを Codex に伝えると進めやすくなります。
-
-- 新規作成か、既存プロジェクトへの反映か
-- 作業先ディレクトリのパス
-- 作りたいプロダクトの概要
-- 想定ユーザーと主要な利用シーン
-- 最初のマイルストーンで必要な機能
-- 使用したい技術スタック
-- 既に決まっている制約や避けたいこと
-- 実行すべき検証コマンド
-
-たとえば、新規プロジェクトなら次のように依頼します。
-
-```text
-skills/project-setup を使って、新しいプロジェクトを ../my-new-project に作成してください。
-質問に答えるので、その回答とテンプレートをもとに AGENTS.md と docs/development-guidelines.md を作ってください。
-作成後に git init して、初期セットアップの commit までお願いします。
+```txt
+http://localhost:3000
 ```
-
-既存プロジェクトなら次のように依頼します。
-
-```text
-skills/project-setup を使って、既存プロジェクト /path/to/existing-project に Codex 向け設定を反映してください。
-既存の AGENTS.md や docs があれば上書きせず、内容を確認したうえで、テンプレートと質問への回答を参考に整理してください。
-```
-
-## 初学者向けのポイント
-
-最初から完璧な設定を作る必要はありません。
-
-開発を進める中で、「Codex が同じ勘違いをした」「毎回同じ説明をしている」「新しい制約が決まった」ということがあれば、`AGENTS.md` や `docs/development-guidelines.md` を更新してください。
-
-目安として、次のように分けると管理しやすくなります。
-
-- プロジェクトの目的やビジネス背景: `AGENTS.md`
-- 開発ルールやコマンド: `docs/development-guidelines.md`
-- 自分個人の好み: `templates/config.toml`
-- 繰り返し使う作業手順: `skills/`
-- 初学者向けの実装解説: `docs/beginner-study/`
-
-Codex 向けの設定は、一度作って終わりではありません。プロジェクトと一緒に育てていくものです。

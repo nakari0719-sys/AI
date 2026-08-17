@@ -1,31 +1,45 @@
-# GitHub Copilot Instructions
+# GitHub Copilot Instructions: AI Study Assistant
 
-This repository is a **project template** — a meta-tool for bootstrapping AI coding agent guidance for other projects. It is not a working application.
+## Project Overview
 
-## Purpose
+AI Study Assistant helps programming beginners ask AI questions, receive beginner-friendly Japanese explanations, and save each question-answer pair for review.
 
-Provides reusable templates and skills for configuring OpenAI Codex (`AGENTS.md`) and GitHub Copilot (`.github/copilot-instructions.md`) in target projects.
+Primary users: beginner and early-stage programmers. Core workflows: email/password auth, ask one AI study question, save the answer, browse history, view details, and delete history.
 
-## Key Files
+For full project context and non-goals, see `AGENTS.md`.
 
-| File | Purpose |
-|------|---------|
-| `AGENTS.md` | Codex context template (project profile with TODO placeholders) |
-| `templates/config.toml` | Template for `~/.codex/config.toml` personal preferences |
-| `templates/copilot-instructions-template.md` | Fillable template for `.github/copilot-instructions.md` in target projects |
-| `templates/instructions/` | Example path-specific instruction templates |
-| `skills/project-setup/SKILL.md` | Workflow to scaffold a new project from this template |
-| `skills/copilot-setup/SKILL.md` | Workflow to add Copilot configuration to an existing project |
-| `skills/refactoring/SKILL.md` | Behavior-preserving refactoring workflow |
-| `skills/beginner-study/SKILL.md` | Generate beginner-friendly HTML study material |
+## Architecture
 
-## How to Work in This Repo
+- `src/app/`: App Router pages and route handlers
+- `src/features/<feature>/`: feature-scoped components, hooks, prompts, and services
+- `src/components/ui/`: shared UI components
+- `src/lib/`: Firebase Client SDK, Firebase Admin SDK, and OpenAI integration boundaries
+- `src/types/`: shared domain and API types
 
-- **Setting up a new project**: Use `skills/project-setup/SKILL.md`. Target files go in the user-specified directory, not here.
-- **Adding Copilot config to an existing project**: Use `skills/copilot-setup/SKILL.md`.
-- **Modifying templates**: Edit files in `templates/` and `skills/project-setup/resources/`.
-- **Do not add application code here.** This is a tooling and configuration repository.
+## Stack
 
-## References
+- Next.js App Router, React, TypeScript strict mode
+- Tailwind CSS
+- Firebase Authentication and Cloud Firestore
+- Firebase Admin SDK for server-side ID token verification
+- OpenAI API from server-side Route Handlers only
 
-- `docs/development-guidelines.md`: Engineering workflow and coding standards for contributions to this repo
+## Coding Standards
+
+- Avoid `any`; use explicit types or `unknown` plus validation.
+- Do not import server-only modules into Client Components.
+- Keep `OPENAI_API_KEY`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` server-only.
+- Use `users/{userId}/conversations/{conversationId}` for Firestore history.
+- MVP conversation shape is one question plus one answer. Do not add `messages` arrays.
+
+## Verification Commands
+
+- Install: `npm install`
+- Dev server: `npm run dev`
+- Build: `npm run build`
+- Lint: `npm run lint`
+- Type check: `npm run typecheck`
+
+## Safety Gates
+
+Ask before deployment, destructive DB operations, production configuration, security-sensitive changes beyond the approved MVP auth flow, major dependency or framework changes, and irreversible Git operations.
